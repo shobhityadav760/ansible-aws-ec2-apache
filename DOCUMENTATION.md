@@ -33,7 +33,7 @@
 10. [Provisioning, SSH Connectivity, and Apache Configuration Flow](#10-provisioning-ssh-connectivity-and-apache-configuration-flow)
 11. [Final Deployment Verification and Screenshot Evidence](#11-final-deployment-verification-and-screenshot-evidence)
 12. [Conclusion and Skills Gained](#12-conclusion-and-skills-gained)
-13. [Future Improvements](#13-future-improvements)
+13. [Future Enhancements](#13-future-enhancements)
 
 ---
 
@@ -435,17 +435,18 @@ This project successfully automated the provisioning of AWS networking and compu
 
 ---
 
-## 13. Future Improvements
+## 13. Future Enhancements
 
 While [`create-ec2.yml`](./create-ec2.yml) achieves the core automation objective cleanly, the following enhancements would make it production-ready and modular:
 
-1. **Refactor into Ansible Roles:** Split infrastructure provisioning and web server setup into reusable roles:
+1. **Multiple EC2 Instance Provisioning:** Extend the Ansible playbook to launch multiple EC2 instances in a single execution using a configurable instance count, with automated Apache installation and deployment across all instances.
+2. **Refactor into Ansible Roles:** Split infrastructure provisioning and web server setup into reusable roles:
    - `roles/ec2_provision` (Security Group + EC2 creation)
    - `roles/apache_webserver` (package install, virtual host config, firewall/handlers, HTML template)
-2. **Adopt AWS Dynamic Inventory (`amazon.aws.aws_ec2`):** Replace the ephemeral `add_host` pattern with a `aws_ec2.yml` dynamic inventory plugin filtered by tags (e.g., `tag:Role=webserver`) so separate Day-2 configuration playbooks can target instances reliably without re-running provisioning.
-3. **Externalize Variables & Use Ansible Vault:** Move environment-specific IDs (`vpc_id`, `subnet_id`, `ami_id`, `region`, and controller IP `3.110.177.94/32`) into `group_vars/all.yml` or `vars/env.yml`, and encrypt sensitive parameters with `ansible-vault`.
-4. **Automate Non-Interactive SSH Host Key Handling:** Eliminate the manual `yes` host-key prompt seen in Figure 1 by pre-populating `known_hosts` via `ssh-keyscan` (or configuring `ansible_ssh_common_args` appropriately for ephemeral build runners) so the playbook is 100% unattended for CI/CD pipelines.
-5. **Idempotency Safeguards & Handlers:**
+3. **Adopt AWS Dynamic Inventory (`amazon.aws.aws_ec2`):** Replace the ephemeral `add_host` pattern with a `aws_ec2.yml` dynamic inventory plugin filtered by tags (e.g., `tag:Role=webserver`) so separate Day-2 configuration playbooks can target instances reliably without re-running provisioning.
+4. **Externalize Variables & Use Ansible Vault:** Move environment-specific IDs (`vpc_id`, `subnet_id`, `ami_id`, `region`, and controller IP `3.110.177.94/32`) into `group_vars/all.yml` or `vars/env.yml`, and encrypt sensitive parameters with `ansible-vault`.
+5. **Automate Non-Interactive SSH Host Key Handling:** Eliminate the manual `yes` host-key prompt seen in Figure 1 by pre-populating `known_hosts` via `ssh-keyscan` (or configuring `ansible_ssh_common_args` appropriately for ephemeral build runners) so the playbook is 100% unattended for CI/CD pipelines.
+6. **Idempotency Safeguards & Handlers:**
    - Add `exact_count` or explicit `filters` / `tags` on `ec2_instance` to ensure repeated runs never risk duplicate instance launches if naming/lookup behavior changes.
    - Replace inline `copy.content` with a Jinja2 `ansible.builtin.template` (`index.html.j2`) and add a `Restart httpd` handler for future `httpd.conf` changes.
-6. **HTTPS, Observability & Cleanup Playbook:** Add TLS termination (via an Application Load Balancer + ACM or Certbot), CloudWatch logs/metrics monitoring, and a companion `terminate-ec2.yml` teardown playbook for cost hygiene.
+7. **HTTPS, Observability & Cleanup Playbook:** Add TLS termination (via an Application Load Balancer + ACM or Certbot), CloudWatch logs/metrics monitoring, and a companion `terminate-ec2.yml` teardown playbook for cost hygiene.
