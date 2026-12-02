@@ -8,6 +8,7 @@
 | :--- | :--- |
 | **Project Title** | Automated EC2 Provisioning and Apache Web Server Deployment on AWS Using Ansible |
 | **Author** | Shobhit Yadav |
+| **LinkedIn** | [www.linkedin.com/in/raoshobhityadav40](https://www.linkedin.com/in/raoshobhityadav40) |
 | **AWS Account Context** | Shobhit Yadav (`701201544261`) |
 | **Project Type** | Cloud Infrastructure Automation (Infrastructure as Code & Configuration Management) |
 | **AWS Region** | `ap-south-1` (Asia Pacific — Mumbai) |

@@ -1,6 +1,6 @@
 # Automated EC2 Provisioning and Apache Web Server Deployment on AWS Using Ansible
 
-**Author:** Shobhit Yadav  
+**Author:** Shobhit Yadav | [LinkedIn](https://www.linkedin.com/in/raoshobhityadav40)  
 **Project Type:** AWS Cloud Automation (Infrastructure Provisioning & Configuration Management)  
 **Tech Stack:** Ansible • AWS EC2 • RHEL 9 • Amazon Linux 2023 • AWS CLI • Python / Boto3 / Botocore • SSH • Apache (`httpd`)  
 **Region:** `ap-south-1` (Mumbai) | **Playbook:** [`create-ec2.yml`](./create-ec2.yml) | **Full Report:** [`DOCUMENTATION.md`](./DOCUMENTATION.md)
